@@ -1,10 +1,12 @@
 package tn.esprit.autoloc.RestController;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Services.IReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -37,5 +39,12 @@ public class ReservationController {
     @GetMapping("/getReservationById/{id}")
     public Reservation getReservationById(@PathVariable Long id) {
         return iReservation.recupererReservationByid(id);
+    }
+
+    @GetMapping("/entreDates/{debut}/{fin}")
+    public List<Reservation> getEntreDates(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return iReservation.recupererReservationsEntreDates(debut, fin);
     }
 }

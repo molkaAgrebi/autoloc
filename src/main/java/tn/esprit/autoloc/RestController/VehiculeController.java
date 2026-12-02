@@ -2,9 +2,12 @@ package tn.esprit.autoloc.RestController;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.Entities.CategorieVehicule;
+import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Services.IVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -52,5 +55,35 @@ public class VehiculeController {
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return iVehicule.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    @GetMapping("/marque/{marque}")
+    public List<Vehicule> getByMarque(@PathVariable String marque) {
+        return iVehicule.recupererVehiculesParMarque(marque);
+    }
+
+    @GetMapping("/marque/{marque}/modele/{modele}")
+    public List<Vehicule> getByMarqueEtModele(@PathVariable String marque, @PathVariable String modele) {
+        return iVehicule.recupererVehiculesParMarqueEtModele(marque, modele);
+    }
+
+    @GetMapping("/marque/{marque}/categorie/{categorie}")
+    public List<Vehicule> getByMarqueOuCategorie(@PathVariable String marque, @PathVariable CategorieVehicule categorie) {
+        return iVehicule.recupererVehiculesParMarqueOuCategorie(marque, categorie);
+    }
+
+    @GetMapping("/tarifInferieur/{tarif}")
+    public List<Vehicule> getByTarifInferieur(@PathVariable BigDecimal tarif) {
+        return iVehicule.recupererVehiculesTarifInferieurA(tarif);
+    }
+
+    @GetMapping("/statut/{statut}")
+    public List<Vehicule> getByStatutTriesParTarif(@PathVariable StatutVehicule statut) {
+        return iVehicule.recupererVehiculesParStatutTriesParTarif(statut);
+    }
+
+    @GetMapping("/villeAgence/{ville}")
+    public List<Vehicule> getByVilleAgence(@PathVariable String ville) {
+        return iVehicule.recupererVehiculesParVilleAgence(ville);
     }
 }

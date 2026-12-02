@@ -1,7 +1,10 @@
 package tn.esprit.autoloc.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
 import tn.esprit.autoloc.Entities.Client;
 import tn.esprit.autoloc.Services.IClient;
 
@@ -14,9 +17,14 @@ public class ClientController {
 
     private final IClient iClient;
 
-    @PostMapping("/addClient")
-    public Client addClient(@RequestBody Client client) {
-        return iClient.ajouterClient(client);
+    @PostMapping
+    public ClientResponseDto addClient(@Valid @RequestBody ClientRequestDto dto) {
+        return iClient.ajouterClientDto(dto);
+    }
+
+    @GetMapping("/{id}")
+    public ClientResponseDto getClientById(@PathVariable Long id) {
+        return iClient.recupererClientDtoByid(id);
     }
 
     @PutMapping("/updateClient")
@@ -34,9 +42,8 @@ public class ClientController {
         return iClient.recupererClients();
     }
 
-    @GetMapping("/getClientById/{id}")
-    public Client getClientById(@PathVariable Long id) {
-        return iClient.recupererClientByid(id);
+    @GetMapping("/nomContient/{nom}")
+    public List<Client> getByNomContenant(@PathVariable String nom) {
+        return iClient.recupererClientsParNomContenant(nom);
     }
 }
-

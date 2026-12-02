@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Repositories.ReservationRepo;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -43,5 +44,10 @@ public class ReservationServiceImpl implements IReservation {
     @Override
     public Reservation modifierReservation(Reservation r) {
         return reservationRepo.save(r);
+    }
+
+    @Override
+    public List<Reservation> recupererReservationsEntreDates(LocalDate debut, LocalDate fin) {
+        return reservationRepo.findByDateDebutBetween(debut, fin);
     }
 }

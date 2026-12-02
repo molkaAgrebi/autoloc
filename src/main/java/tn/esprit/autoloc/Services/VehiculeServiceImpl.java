@@ -3,12 +3,15 @@ package tn.esprit.autoloc.Services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Entities.Agence;
+import tn.esprit.autoloc.Entities.CategorieVehicule;
+import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Entities.Equipement;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Repositories.AgenceRepo;
 import tn.esprit.autoloc.Repositories.EquipementRepo;
 import tn.esprit.autoloc.Repositories.VehiculeRepo;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -73,5 +76,35 @@ public class VehiculeServiceImpl implements IVehicule {
         Equipement equipement = equipementRepo.findById(idEquipement).get();
         vehicule.getEquipements().remove(equipement);
         return vehiculeRepo.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesParMarque(String marque) {
+        return vehiculeRepo.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesParMarqueEtModele(String marque, String modele) {
+        return vehiculeRepo.findByMarqueAndModele(marque, modele);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesParMarqueOuCategorie(String marque, CategorieVehicule categorie) {
+        return vehiculeRepo.findByMarqueOrCategorie(marque, categorie);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepo.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesParStatutTriesParTarif(StatutVehicule statut) {
+        return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(statut);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesParVilleAgence(String ville) {
+        return vehiculeRepo.findByAgence_Ville(ville);
     }
 }
