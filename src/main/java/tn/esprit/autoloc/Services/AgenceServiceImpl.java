@@ -44,4 +44,9 @@ public class AgenceServiceImpl implements IAgence {
     public Agence modifierAgence(Agence a) {
         return agenceRepo.save(a);
     }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepo.countVehiculesByAgence();
+    }
 }

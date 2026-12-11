@@ -26,4 +26,6 @@ public interface IVehicule {
     List<Vehicule> recupererVehiculesTarifInferieurA(BigDecimal tarif);
     List<Vehicule> recupererVehiculesParStatutTriesParTarif(StatutVehicule statut);
     List<Vehicule> recupererVehiculesParVilleAgence(String ville);
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

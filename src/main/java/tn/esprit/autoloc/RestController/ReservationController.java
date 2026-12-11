@@ -47,4 +47,9 @@ public class ReservationController {
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
         return iReservation.recupererReservationsEntreDates(debut, fin);
     }
+
+    @GetMapping("/client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return iReservation.getReservationsByClient(idClient);
+    }
 }

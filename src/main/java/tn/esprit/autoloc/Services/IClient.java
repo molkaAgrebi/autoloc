@@ -20,4 +20,6 @@ public interface IClient {
     ClientResponseDto recupererClientDtoByid(long idClient);
 
     List<Client> recupererClientsParNomContenant(String nom);
+
+    List<Object[]> countReservationsByClient();
 }

@@ -46,4 +46,9 @@ public class ClientController {
     public List<Client> getByNomContenant(@PathVariable String nom) {
         return iClient.recupererClientsParNomContenant(nom);
     }
+
+    @GetMapping("/countReservations")
+    public List<Object[]> countReservationsByClient() {
+        return iClient.countReservationsByClient();
+    }
 }

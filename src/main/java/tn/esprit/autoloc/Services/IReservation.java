@@ -16,4 +16,6 @@ public interface IReservation {
     Reservation modifierReservation(Reservation r);
 
     List<Reservation> recupererReservationsEntreDates(LocalDate debut, LocalDate fin);
+
+    List<Reservation> getReservationsByClient(Long idClient);
 }

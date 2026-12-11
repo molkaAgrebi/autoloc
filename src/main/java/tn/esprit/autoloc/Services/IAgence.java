@@ -13,4 +13,6 @@ public interface IAgence {
     Set<Agence> findAgences();
     Agence recupererAgenceByid(long idAgence);
     Agence modifierAgence(Agence a);
+
+    List<Object[]> countVehiculesByAgence();
 }

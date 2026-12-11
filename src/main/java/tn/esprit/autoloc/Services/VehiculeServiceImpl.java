@@ -107,4 +107,9 @@ public class VehiculeServiceImpl implements IVehicule {
     public List<Vehicule> recupererVehiculesParVilleAgence(String ville) {
         return vehiculeRepo.findByAgence_Ville(ville);
     }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepo.getVehiculesByAgence(idAgence);
+    }
 }

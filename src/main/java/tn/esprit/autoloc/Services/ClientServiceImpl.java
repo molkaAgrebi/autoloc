@@ -70,4 +70,9 @@ public class ClientServiceImpl implements IClient{
     public List<Client> recupererClientsParNomContenant(String nom) {
         return clientRepo.findByNomContaining(nom);
     }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepo.countReservationsByClient();
+    }
 }

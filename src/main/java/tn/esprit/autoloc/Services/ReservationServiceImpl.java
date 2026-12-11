@@ -50,4 +50,9 @@ public class ReservationServiceImpl implements IReservation {
     public List<Reservation> recupererReservationsEntreDates(LocalDate debut, LocalDate fin) {
         return reservationRepo.findByDateDebutBetween(debut, fin);
     }
+
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepo.getReservationsByClient(idClient);
+    }
 }

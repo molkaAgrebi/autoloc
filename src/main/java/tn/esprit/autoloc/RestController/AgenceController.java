@@ -42,4 +42,9 @@ public class AgenceController {
     public Agence getAgenceById(@PathVariable Long id) {
         return iAgence.recupererAgenceByid(id);
     }
+
+    @GetMapping("/countVehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return iAgence.countVehiculesByAgence();
+    }
 }

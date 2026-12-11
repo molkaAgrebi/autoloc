@@ -86,4 +86,9 @@ public class VehiculeController {
     public List<Vehicule> getByVilleAgence(@PathVariable String ville) {
         return iVehicule.recupererVehiculesParVilleAgence(ville);
     }
+
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return iVehicule.getVehiculesByAgence(idAgence);
+    }
 }
